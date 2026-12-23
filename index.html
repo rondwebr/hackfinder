@@ -146,7 +146,7 @@ function combobox(id, kind, anyLabel){
   });
 }
 function updateCounts(){
-  const other = f => { const o = {...state}; delete o[f]; return o; };
+  const other = f => ({...state, [f]: ""});
   $("prize").querySelectorAll("option").forEach(o => {
     if (o.value === "") { o.textContent = "Any prize"; return; }
     const n = DATA.filter(h => passes(h, other("prize")) && h.prize_amount >= Math.max(+o.value, 1)).length;
